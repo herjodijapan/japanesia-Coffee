@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ご注文受付完了 | Japanesia Cafe</title>
+  <style>
+    :root {
+      --primary: #B58C5E;
+      --background: #101010;
+      --surface: #1b1b1b;
+      --text: #f5f1eb;
+      --muted: #b9b1a7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--text);
+      background: radial-gradient(circle at top, #302419 0, var(--background) 55%);
+      font-family: Arial, "Noto Sans JP", sans-serif;
+    }
+
+    .confirmation {
+      width: min(100%, 560px);
+      padding: 42px 30px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid rgba(181, 140, 94, .45);
+      border-radius: 18px;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, .4);
+    }
+
+    .check {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      color: var(--primary);
+      font-size: 38px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      color: var(--primary);
+      font-size: clamp(24px, 5vw, 32px);
+    }
+
+    p {
+      margin: 10px 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .order-number {
+      margin: 24px 0;
+      padding: 14px;
+      color: var(--text);
+      background: #25211d;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .order-number strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--primary);
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 28px;
+      color: #17120d;
+      background: var(--primary);
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: opacity .2s;
+    }
+
+    a:hover { opacity: .85; }
+
+    .note {
+      margin-top: 22px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="confirmation">
+    <div class="check" aria-hidden="true">✓</div>
+    <h1>ご注文を受け付けました！</h1>
+    <p>Japanesia Cafeをご利用いただき、誠にありがとうございます。</p>
+    <p>お客様のご注文を受け付けました。スタッフが内容を確認いたします。</p>
+
+    <div class="order-number">
+      受付番号
+      <strong id="orderNumber">---</strong>
+    </div>
+
+    <p>ご不明な点がございましたら、スタッフまでお声がけください。</p>
+    <a href="index.html">メニューに戻る</a>
+    <p class="note">※ この画面は注文受付の確認表示です。実際に店舗へ注文を送信・保存するには、サーバー側の処理が必要です。</p>
+  </main>
+
+  <script>
+    // 画面を開くたびに受付番号を表示します（サーバー発行の注文番号ではありません）。
+    const STORAGE_KEY = "cafe-orders";
+    const LAST_ORDER_KEY = "last-order-id";
+    const orderNumberElement = document.getElementById("orderNumber");
+
+    try {
+      const lastOrderId = localStorage.getItem(LAST_ORDER_KEY);
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const order = orders.find(item => String(item.id) === String(lastOrderId));
+
+      orderNumberElement.textContent = order ? order.id : "---";
+    } catch (error) {
+      console.error("Gagal membaca pesanan:", error);
+      orderNumberElement.textContent = "---";
+    }
+  </script>
+</body>
+</html>

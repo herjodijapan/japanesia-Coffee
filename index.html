@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="日本でインドネシアのコーヒーと料理を楽しめる Japanesia Café。">
+  <title>Japanesia Café | ジャパネシアカフェ</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.7.2/sweetalert2.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/premium.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#home" class="navbar-logo">ジャパネシア <span>カフェ</span></a>
+
+    <div class="navbar-list-group">
+      <a href="#home" class="navbar-list">ホーム</a>
+      <a href="#about" class="navbar-list">私たちについて</a>
+      <a href="#product" class="navbar-list">メニュー</a>
+      <a href="#contact" class="navbar-list">お問い合わせ</a>
+    </div>
+
+    <div class="navbar-icon">
+      <button type="button" class="icon-button btn-modal" aria-label="商品を検索" data-modal="searchModal">
+        <i data-feather="search" id="search"></i>
+      </button>
+      <button type="button" class="icon-button btn-modal" aria-label="ショッピングカート" data-modal="tableModal">
+        <i data-feather="shopping-cart" id="shopping-cart"></i>
+        <span class="cart-badge" aria-label="カート内の商品数">0</span>
+      </button>
+      <button type="button" class="icon-button" id="hamburger" aria-label="メニューを開く">
+        <i data-feather="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="content">
+        <h1>香り豊かで自然な味わいの一杯をお楽しみください</h1>
+        <p>インドネシア各地から厳選したコーヒーや料理をご用意しています。産地ごとの個性豊かな風味を通じて、インドネシアの食文化をお届けします。</p>
+        <a href="#product" class="button">メニューを見る</a>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>私たち <span>について</span></h2>
+      <div class="row">
+        <div class="image-wrapper">
+          <img src="images/luwak.jpg" alt="インドネシアコーヒー" class="image">
+        </div>
+        <div class="content">
+          <h3>日本でインドネシアの雰囲気を</h3>
+          <p>日本でインドネシアのような雰囲気でくつろげる場所をお探しですか？</p>
+          <p>そんな方は、ぜひ Japanesia Café（ジャパネシアカフェ）へお越しください！☕</p>
+          <p>当店では、インドネシア各地のコーヒーや、親しまれている料理をご用意しています。</p>
+          <p>コーヒーを飲みながら友達とおしゃべりしたり、ゆっくりくつろいだり。まるでインドネシアのコーヒーショップ「ワルン・コピ」にいるような時間をお楽しみいただけます。</p>
+          <p>懐かしいインドネシアの雰囲気を、日本で感じてみませんか？❤️</p>
+          <p>Japanesia Café — 日本にいながら、インドネシアの懐かしいひとときを。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="product" id="product">
+      <div class="header">
+        <h2>メニュー<span>リスト</span></h2>
+        <p>インドネシアの味わいをお楽しみください。</p>
+      </div>
+      <div class="card-container"></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="header">
+        <h2>お問い<span>合わせ</span></h2>
+        <p>ご質問やご相談はこちらからお送りください。</p>
+      </div>
+      <div class="row">
+        <div class="image-wrapper">
+          <img src="images/contact.jpg" alt="お問い合わせイメージ" class="image">
+        </div>
+        <div class="form-wrapper">
+          <form class="form" id="contactForm">
+            <div class="form-group">
+              <label for="nama" class="label">お名前</label>
+              <input type="text" id="nama" name="name" class="input" placeholder="お名前" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email" class="label">メールアドレス</label>
+              <input type="email" id="email" name="email" class="input" placeholder="example@email.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label for="nomor" class="label">電話番号（任意）</label>
+              <input type="tel" id="nomor" name="phone" class="input" placeholder="080-1234-5678" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label for="message" class="label">ご相談内容</label>
+              <textarea id="message" name="message" class="input" rows="5" placeholder="ご相談内容をご入力ください" required></textarea>
+            </div>
+            <button type="submit" class="button btn-submit">送信</button>
+            <p id="complaintFeedback" role="status" aria-live="polite" style="display:none;padding:16px;margin-top:14px;border-radius:10px;background:#d9f5e2;color:#124a2c;font-weight:700;font-size:16px;"></p><p class="form-note">※送信内容はこのブラウザ内に保存されます。他の端末から受け取るにはオンラインデータベースが必要です。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrapper">
+      <a href="https://instagram.com/jodei141" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i data-feather="instagram"></i></a>
+      <a href="https://facebook.com/heri.jodi.5" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i data-feather="facebook"></i></a>
+    </div>
+    <div class="wrapper">
+      <a href="#home">ホーム</a>
+      <a href="#about">私たちについて</a>
+      <a href="#product">メニュー</a>
+      <a href="#contact">お問い合わせ</a>
+    </div>
+    <span>Created by <a href="#home">Herjodi Suki</a> | © 2026</span>
+  </footer>
+
+  <!-- 商品検索モーダル -->
+  <div class="modal" data-id="searchModal" role="dialog" aria-modal="true" aria-label="商品検索">
+    <div class="modal-header">
+      <h3>商品を検索する</h3>
+      <button type="button" class="icon-button btn-modal-close" aria-label="閉じる"><i data-feather="x-circle"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <input type="search" class="input search-input" placeholder="商品名を入力してください..." autocomplete="off">
+      </div>
+      <div class="product-container"></div>
+    </div>
+  </div>
+
+  <!-- ショッピングカートモーダル -->
+  <div class="modal" data-id="tableModal" role="dialog" aria-modal="true" aria-label="ショッピングカート">
+    <div class="modal-header">
+      <h3>ご注文内容の確認</h3>
+      <button type="button" class="icon-button btn-modal-close" aria-label="閉じる"><i data-feather="x-circle"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="cart-heading">
+        <span>ご注文商品</span>
+        <span class="cart-count">0 商品</span>
+      </div>
+      <div class="box-container"></div>
+      <div class="cart-summary">
+        <div class="cart-total">
+          <span>合計金額</span>
+          <strong class="price">¥0</strong>
+        </div>
+        <p class="cart-note">ご注文内容をご確認のうえ、注文ボタンを押してください。</p>
+        <button type="button" class="button button-checkout">注文をする</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <script src="js/icon.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.7.2/sweetalert2.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
