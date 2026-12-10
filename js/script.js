@@ -252,6 +252,29 @@ window.addEventListener('DOMContentLoaded', () => {
         items: tasks.map(item => ({ image: item.image, name: item.name, price: item.price, quantity: item.quantity })),
         total: tasks.reduce((sum, item) => sum + item.price * item.quantity, 0)
       };
+      const API_URL = "https://script.google.com/macros/s/AKfycbz6A4oFvx7-1e3goUCRsiJZzQ9TBFxt0slWPJHoJ5fRVFjieRsGrgEiqroiHyYrFvZR/exec";
+
+      for (const item of order.items) {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            nama: "Web Customer",
+            menu: item.name,
+            jumlah: item.quantity,
+            harga: item.price,
+            catatan: "Website Order #" + order.id
+          })
+        });
+      
+        const result = await response.json();
+      
+        if (!response.ok || !result.success) {
+          throw new Error("Order gagal dikirim");
+        }
+      }
       safeOrders.push(order);
       localStorage.setItem('cafe-orders', JSON.stringify(safeOrders));
       localStorage.setItem('last-order-id', order.id);
