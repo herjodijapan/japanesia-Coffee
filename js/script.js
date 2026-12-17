@@ -252,7 +252,7 @@ window.addEventListener('DOMContentLoaded', () => {
         items: tasks.map(item => ({ image: item.image, name: item.name, price: item.price, quantity: item.quantity })),
         total: tasks.reduce((sum, item) => sum + item.price * item.quantity, 0)
       };
-      const API_URL = "https://script.google.com/macros/s/AKfycbz6A4oFvx7-1e3goUCRsiJZzQ9TBFxt0slWPJHoJ5fRVFjieRsGrgEiqroiHyYrFvZR/exec";
+      const API_URL = "https://script.google.com/macros/s/AKfycbykH7GS4dM65-jqpGeHI3qRqgJ27VpoLxrN-e8HkxUKUERxpYG2yzrGtGt1P18dkcOpeQ/exec";
 
       for (const item of order.items) {
         const response = await fetch(API_URL, {
