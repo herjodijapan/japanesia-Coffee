@@ -272,7 +272,7 @@ window.addEventListener('DOMContentLoaded', () => {
         const result = await response.json();
       
         if (!response.ok || !result.success) {
-          throw new Error("Order gagal dikirim");
+          throw new Error(result.message || "Order gagal dikirim");
         }
       }
       safeOrders.push(order);
@@ -281,10 +281,10 @@ window.addEventListener('DOMContentLoaded', () => {
       tasks = [];
       renderCart();
       window.location.href = 'respon-pesanan.html';
-    } catch (error) {
-      console.error('Checkout error:', error);
-      notify('error', '注文を保存できませんでした。もう一度お試しください。');
-    }
+      } catch (error) {
+        console.error('Checkout error:', error);
+        notify('error', 'エラー: ' + error.message);
+      }
   });
 
   // Save customer feedback locally on this device (offline demo).
